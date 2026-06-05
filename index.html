@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Crop Advisor - Precision Agriculture Platform</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🌾</span>
+                <h1>Smart Crop Advisor</h1>
+            </div>
+            <div class="header-stats">
+                <div class="stat-badge" id="last-update">
+                    <span>Last Update:</span>
+                    <strong>--</strong>
+                </div>
+                <button class="refresh-btn" onclick="refreshAllData()">
+                    🔄 Refresh Data
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Soil Parameters Section -->
+            <section class="section">
+                <h2>📊 Current Soil Analysis</h2>
+                <div class="parameters-grid" id="soil-parameters">
+                    <!-- Dynamic content -->
+                </div>
+            </section>
+
+            <!-- Crop Recommendations Section -->
+            <section class="section">
+                <h2>💰 Recommended High-Return Crops</h2>
+                <div class="recommendations-container" id="crop-recommendations">
+                    <div class="loading">Loading recommendations...</div>
+                </div>
+            </section>
+
+            <!-- Historical Data Charts -->
+            <section class="section">
+                <h2>📈 Soil History (Last 30 Days)</h2>
+                <div class="chart-controls">
+                    <button class="chart-btn active" onclick="changeChart('moisture')">Moisture</button>
+                    <button class="chart-btn" onclick="changeChart('ph')">pH Level</button>
+                    <button class="chart-btn" onclick="changeChart('npk')">NPK Values</button>
+                </div>
+                <canvas id="soil-history-chart" width="100%" height="400"></canvas>
+            </section>
+
+            <!-- Additional Insights -->
+            <section class="section">
+                <h2>💡 Smart Insights</h2>
+                <div class="insights-grid" id="insights">
+                    <div class="insight-card">
+                        <div class="insight-icon">🌡️</div>
+                        <div class="insight-content">
+                            <h4>Trend Analysis</h4>
+                            <p id="trend-text">Loading...</p>
+                        </div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-icon">💰</div>
+                        <div class="insight-content">
+                            <h4>Top Profit Crop</h4>
+                            <p id="top-profit-crop">--</p>
+                        </div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-icon">📊</div>
+                        <div class="insight-content">
+                            <h4>Data Points</h4>
+                            <p id="data-points">-- readings</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by AI & IoT | Real-time Crop Recommendation System</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
